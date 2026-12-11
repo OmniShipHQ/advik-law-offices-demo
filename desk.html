@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chambers · Practice desk demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f1ea;--side:#14263a;--side-ink:#cdd6e0;--side-mute:#8796a8;--card:#fbf9f4;--ink:#16202b;--ink-2:#3c4652;--muted:#6b7480;--rule:#ddd6c7;--rule-2:#ebe6da;--brass:#8a6a2f;
+--red:#a23a2c;--red-bg:#f6e4df;--amber:#8a5a12;--amber-bg:#f5ead2;--green:#2f6b4f;--green-bg:#e1eee6;--blue:#24507a;--blue-bg:#e2eaf3;
+--serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141a;--side:#0a0f14;--card:#161d25;--ink:#e9e4d9;--ink-2:#c3bdb0;--muted:#939ba4;--rule:#2a333d;--rule-2:#212932;--brass:#d0a960;
+--red:#e59384;--red-bg:#3a201c;--amber:#e1b46a;--amber-bg:#3a2e17;--green:#8ccaa6;--green-bg:#18302a;--blue:#9cc0e6;--blue-bg:#182838;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100%}
+aside{min-width:0;background:var(--side);color:var(--side-ink);padding:18px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px}
+.brand .mono{width:34px;height:34px;border:1px solid #c9a35c;color:#d9b56f;display:grid;place-items:center;font-family:var(--serif);font-size:14px}
+.brand b{font-family:var(--serif);font-weight:500;font-size:16px;color:#f1ebde;display:block;line-height:1.1}
+.brand small{color:var(--side-mute);font-size:11.5px}
+nav{display:grid;gap:2px}
+nav .grp{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--side-mute);padding:12px 10px 4px}
+nav button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;color:var(--side-ink);font-size:13.5px}
+nav button:hover{background:#1e344d}
+nav button[aria-current="page"]{background:#24405e;color:#fff}
+nav .n{font-family:var(--mono);font-size:11.5px;color:var(--side-mute)}
+aside .foot{margin-top:auto;font-size:11.5px;color:var(--side-mute);padding:0 10px}
+main{min-width:0;padding:22px 28px 40px}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-family:var(--serif);font-weight:500;font-size:28px;margin:0}
+.top .date{color:var(--muted);font-size:13px}
+.search{flex:1;max-width:420px;min-width:200px;border:1px solid var(--rule);background:var(--card);padding:9px 12px;border-radius:8px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);padding:0 5px;border-radius:4px;margin-left:auto}
+.btn{all:unset;cursor:pointer;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-weight:500;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;min-width:0}
+.card h2{font-family:var(--serif);font-weight:500;font-size:18px;margin:0}
+.card header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--rule-2);gap:10px}
+.card header small{color:var(--muted)}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}.c3{grid-column:span 3}
+@media (max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{grid-auto-flow:column;overflow-x:auto;max-width:100%}.top h1{font-size:22px}.search{min-width:0;flex-basis:100%}nav .grp{display:none}aside .foot{display:none}main{padding:16px}.c3{grid-column:span 12}}
+.kpi{padding:14px 16px}
+.kpi .v{font-family:var(--serif);font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:12.5px}
+.kpi .d{font-size:12px;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:9px 16px;border-bottom:1px solid var(--rule-2)}
+.tbl td{padding:11px 16px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .sub{color:var(--muted);font-size:12px}
+.scroll{overflow-x:auto}
+.mono{font-family:var(--mono);font-size:12.5px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:500;white-space:nowrap}
+.p-red{background:var(--red-bg);color:var(--red)}.p-amber{background:var(--amber-bg);color:var(--amber)}.p-green{background:var(--green-bg);color:var(--green)}.p-blue{background:var(--blue-bg);color:var(--blue)}
+.av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--rule-2);font-size:10.5px;font-weight:600;color:var(--ink-2);margin-right:6px;vertical-align:middle}
+.list{list-style:none;margin:0;padding:4px 0}
+.list li{display:flex;gap:12px;padding:10px 16px;border-bottom:1px solid var(--rule-2);align-items:flex-start}
+.list li:last-child{border-bottom:0}
+.list .t{flex:1;min-width:0}
+.list .t b{font-weight:500}
+.list .t div{color:var(--muted);font-size:12.5px}
+.chk{width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;margin-top:3px;flex:none}
+.timeline{list-style:none;margin:0;padding:6px 16px 14px}
+.timeline li{position:relative;padding:8px 0 8px 22px;border-left:1px solid var(--rule);margin-left:6px}
+.timeline li::before{content:"";position:absolute;left:-5px;top:14px;width:9px;height:9px;border-radius:9px;background:var(--brass)}
+.timeline small{color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:16px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:9px 12px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{padding:12px 16px;border-right:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.facts small{display:block;color:var(--muted);font-size:11.5px}
+.doc{display:flex;gap:10px;align-items:center}
+.doc i{font-style:normal;font-family:var(--mono);font-size:10.5px;border:1px solid var(--rule);padding:2px 5px;border-radius:4px;color:var(--muted)}
+.rec{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--rule-2)}
+.rec .play{width:34px;height:34px;border-radius:999px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.week{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:0;overflow-x:auto}
+.day{border-right:1px solid var(--rule-2);min-height:320px}
+.day h3{margin:0;padding:10px 12px;font-weight:500;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--rule-2)}
+.day h3 b{display:block;color:var(--ink);font-family:var(--serif);font-size:18px;font-weight:500}
+.ev{margin:8px;padding:8px 9px;border-radius:7px;border-left:3px solid var(--blue);background:var(--blue-bg);font-size:12px}
+.ev.hc{border-color:var(--brass);background:var(--amber-bg)}
+.ev.mt{border-color:var(--green);background:var(--green-bg)}
+.ev b{display:block;font-weight:500;color:var(--ink)}
+.demo-note{font-size:12px;color:var(--muted);margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="mono">AL</span><span><b>Advik Law Offices</b><small>Chambers · practice desk</small></span></div>
+    <nav aria-label="Sections">
+      <div class="grp">Practice</div>
+      <button data-view="today" aria-current="page">Today <span class="n">7</span></button>
+      <button data-view="matter">Matters <span class="n">184</span></button>
+      <button data-view="diary">Hearing diary <span class="n">41</span></button>
+      <button data-view="clients">Clients <span class="n">152</span></button>
+      <div class="grp">Team</div>
+      <button data-view="team">Assignments <span class="n">9</span></button>
+      <button data-view="today">Follow-ups <span class="n">12</span></button>
+      <div class="grp">Growth</div>
+      <button data-view="growth">Enquiries &amp; growth <span class="n">23</span></button>
+      <div class="grp">Records</div>
+      <button data-view="matter">Meetings &amp; recordings</button>
+      <button data-view="matter">Documents</button>
+      <button data-view="clients">Fees &amp; receipts</button>
+    </nav>
+    <div class="foot">Sample data · Built by Comriq</div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><h1 id="title">Good morning, Sharma ji</h1><div class="date">Friday, 12 December 2026 · District &amp; Sessions Court, Gurugram</div></div>
+      <div class="search">Search clients, case numbers, CNR… <span class="kbd">Ctrl K</span></div>
+      <button class="btn">+ New matter</button>
+    </div>
+
+    <!-- TODAY -->
+    <section data-v="today">
+      <div class="grid">
+        <div class="card c3 kpi"><div class="l">Hearings today</div><div class="v">7</div><div class="d"><span class="pill p-amber">2 need a brief</span></div></div>
+        <div class="card c3 kpi"><div class="l">Open matters</div><div class="v">184</div><div class="d" style="color:var(--muted)">across 6 courts</div></div>
+        <div class="card c3 kpi"><div class="l">Follow-ups due</div><div class="v">12</div><div class="d"><span class="pill p-red">3 overdue</span></div></div>
+        <div class="card c3 kpi"><div class="l">Fees pending</div><div class="v">₹3.4L</div><div class="d" style="color:var(--muted)">from 18 clients</div></div>
+
+        <div class="card c8">
+          <header><h2>Cause list for today</h2><small>Synced 07:30 · District Courts, HC</small></header>
+          <div class="scroll"><table class="tbl">
+            <tr><th>Item</th><th>Matter</th><th>Court</th><th>Advocate</th><th>Stage</th></tr>
+            <tr><td class="mono">14</td><td>Kumar v. State of Haryana<div class="sub">Bail · BNSS s.483</div></td><td>ASJ Court 3</td><td><span class="av">RS</span>R. Sharma</td><td><span class="pill p-amber">Arguments</span></td></tr>
+            <tr><td class="mono">22</td><td>Verma v. Verma<div class="sub">Maintenance · BNSS s.144</div></td><td>Family Court 1</td><td><span class="av">AJ</span>A. Jain</td><td><span class="pill p-blue">Evidence</span></td></tr>
+            <tr><td class="mono">31</td><td>Gupta Traders v. Singh<div class="sub">Cheque bounce · NI s.138</div></td><td>JMIC 7</td><td><span class="av">PK</span>P. Kaur</td><td><span class="pill p-blue">Summoning</span></td></tr>
+            <tr><td class="mono">6</td><td>Yadav v. Housing Board<div class="sub">Writ · Art. 226</div></td><td>P&amp;H High Court</td><td><span class="av">VM</span>V. Malik</td><td><span class="pill p-red">Brief not ready</span></td></tr>
+            <tr><td class="mono">48</td><td>Arora v. Skyline Builders<div class="sub">Consumer complaint</div></td><td>DCDRC Gurugram</td><td><span class="av">AJ</span>A. Jain</td><td><span class="pill p-green">Final hearing</span></td></tr>
+          </table></div>
+        </div>
+
+        <div class="card c4">
+          <header><h2>Follow-ups</h2><small>12 open</small></header>
+          <ul class="list">
+            <li><span class="chk"></span><div class="t"><b>Collect certified copy of order</b><div>Kumar v. State · due today · R. Sharma</div></div><span class="pill p-red">Today</span></li>
+            <li><span class="chk"></span><div class="t"><b>Draft rejoinder</b><div>Yadav v. Housing Board · V. Malik</div></div><span class="pill p-red">Overdue</span></li>
+            <li><span class="chk"></span><div class="t"><b>Call client: hearing moved</b><div>Gupta Traders · P. Kaur</div></div><span class="pill p-amber">Tomorrow</span></li>
+            <li><span class="chk"></span><div class="t"><b>File vakalatnama</b><div>New matter · M. Saini</div></div><span class="pill p-amber">Mon</span></li>
+          </ul>
+        </div>
+
+        <div class="card c7">
+          <header><h2>Recent client meetings</h2><small>notes and recordings, with consent</small></header>
+          <div class="rec"><span class="play">▶</span><div style="flex:1;min-width:0"><b style="font-weight:500">Arora v. Skyline Builders, settlement terms</b><div class="sub" style="color:var(--muted);font-size:12.5px">Yesterday 17:40 · 24 min · client consent recorded · summary attached</div></div><span class="pill p-green">Consent ✓</span></div>
+          <div class="rec"><span class="play">▶</span><div style="flex:1;min-width:0"><b style="font-weight:500">New client intake, property partition</b><div class="sub" style="color:var(--muted);font-size:12.5px">Wed 16:10 · 31 min · 4 documents uploaded</div></div><span class="pill p-green">Consent ✓</span></div>
+          <div class="rec" style="border:0"><span class="play" style="background:var(--muted)">✎</span><div style="flex:1;min-width:0"><b style="font-weight:500">Verma v. Verma, witness preparation</b><div class="sub" style="color:var(--muted);font-size:12.5px">Tue 18:00 · notes only (client declined recording)</div></div><span class="pill p-blue">Notes</span></div>
+        </div>
+
+        <div class="card c5">
+          <header><h2>Team workload</h2><small>this week</small></header>
+          <div class="scroll"><table class="tbl">
+            <tr><th>Advocate</th><th>Matters</th><th>Hearings</th><th>Overdue</th></tr>
+            <tr><td><span class="av">RS</span>R. Sharma</td><td>38</td><td>12</td><td>0</td></tr>
+            <tr><td><span class="av">AJ</span>A. Jain</td><td>44</td><td>15</td><td>1</td></tr>
+            <tr><td><span class="av">VM</span>V. Malik</td><td>29</td><td>6</td><td><span class="pill p-red">2</span></td></tr>
+            <tr><td><span class="av">PK</span>P. Kaur</td><td>41</td><td>11</td><td>0</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATTER -->
+    <section data-v="matter" hidden>
+      <div class="card" style="margin-bottom:16px">
+        <header><div><h2>Kumar v. State of Haryana</h2><small>Bail application · CNR HRGU01-004512-2026 · Sessions Court, Gurugram</small></div><span class="pill p-amber">Next: 12 Dec, Item 14</span></header>
+        <div class="facts">
+          <div><small>Client</small>Rohit Kumar</div><div><small>Lead advocate</small>R. Sharma</div><div><small>Assisting</small>P. Kaur</div><div><small>Filed</small>03 Nov 2026</div>
+          <div><small>Law</small>BNS s.318 · BNSS s.483</div><div><small>Stage</small>Arguments</div><div><small>Fee agreed</small>₹45,000 · ₹30,000 received</div><div><small>Limitation</small>No issue</div>
+        </div>
+      </div>
+      <div class="tabs" role="tablist"><button aria-selected="true">Timeline</button><button aria-selected="false">Hearings</button><button aria-selected="false">Documents</button><button aria-selected="false">Meetings</button><button aria-selected="false">Tasks</button><button aria-selected="false">Fees</button></div>
+      <div class="grid">
+        <div class="card c7"><header><h2>Timeline</h2><small>every step, in one place</small></header>
+          <ul class="timeline">
+            <li><b>Hearing, arguments heard in part</b><br><small>02 Dec · ASJ Court 3 · R. Sharma · next 12 Dec</small></li>
+            <li><b>Reply filed by the State</b><br><small>25 Nov · uploaded by P. Kaur</small></li>
+            <li><b>Client meeting, facts and surety</b><br><small>18 Nov · 22 min recording · consent ✓</small></li>
+            <li><b>Bail application filed</b><br><small>03 Nov · vakalatnama and FIR copy attached</small></li>
+            <li><b>Matter opened, conflict check clear</b><br><small>01 Nov · R. Sharma</small></li>
+          </ul>
+        </div>
+        <div class="card c5"><header><h2>Documents</h2><small>9 files · encrypted</small></header>
+          <ul class="list">
+            <li><div class="doc"><i>PDF</i>Bail application (filed copy)</div></li>
+            <li><div class="doc"><i>PDF</i>FIR No. 0421/2026, certified copy</div></li>
+            <li><div class="doc"><i>PDF</i>State's reply, 25 Nov</div></li>
+            <li><div class="doc"><i>IMG</i>Surety documents (2)</div></li>
+            <li><div class="doc"><i>DOC</i>Written submissions, draft v3</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIARY -->
+    <section data-v="diary" hidden>
+      <div class="card"><header><h2>Hearing diary · week of 14 December</h2><small>colour: blue district · brass High Court · green meetings</small></header>
+        <div class="week">
+          <div class="day"><h3>Mon<b>14</b></h3><div class="ev"><b>Gupta v. Singh</b>JMIC 7 · PK</div><div class="ev mt"><b>Client intake</b>Chamber 17:00 · RS</div></div>
+          <div class="day"><h3>Tue<b>15</b></h3><div class="ev hc"><b>Yadav v. Housing Board</b>P&amp;H HC · VM</div><div class="ev"><b>Verma v. Verma</b>Family 1 · AJ</div></div>
+          <div class="day"><h3>Wed<b>16</b></h3><div class="ev"><b>Arora v. Skyline</b>DCDRC · AJ</div><div class="ev"><b>State v. Mehta</b>CJM · RS</div><div class="ev"><b>Saini partition</b>Civil Judge · MS</div></div>
+          <div class="day"><h3>Thu<b>17</b></h3><div class="ev hc"><b>Bansal (CRR)</b>P&amp;H HC · VM</div></div>
+          <div class="day"><h3>Fri<b>18</b></h3><div class="ev"><b>Kumar v. State</b>ASJ 3 · RS</div><div class="ev mt"><b>Team review</b>Chamber 18:00</div></div>
+          <div class="day" style="border:0"><h3>Sat<b>19</b></h3><div class="ev mt"><b>Consultations</b>10:00–13:00 · RS</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section data-v="clients" hidden>
+      <div class="card"><header><h2>Clients</h2><small>152 · each with matters, meetings, documents and fees</small></header>
+        <div class="scroll"><table class="tbl">
+          <tr><th>Client</th><th>Matters</th><th>Next date</th><th>Fees</th><th>Portal</th></tr>
+          <tr><td>Rohit Kumar<div class="sub">+91 98··· ··· 12</div></td><td>1 · Bail</td><td>12 Dec</td><td>₹15,000 due</td><td><span class="pill p-green">Invited</span></td></tr>
+          <tr><td>Gupta Traders<div class="sub">GSTIN 06·······</div></td><td>3 · Cheque bounce</td><td>14 Dec</td><td>Paid</td><td><span class="pill p-green">Active</span></td></tr>
+          <tr><td>Neha Arora<div class="sub">+91 99··· ··· 40</div></td><td>1 · Consumer</td><td>16 Dec</td><td>₹20,000 due</td><td><span class="pill p-blue">Not invited</span></td></tr>
+          <tr><td>Saini family<div class="sub">4 members</div></td><td>2 · Property</td><td>16 Dec</td><td>Paid</td><td><span class="pill p-green">Active</span></td></tr>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section data-v="team" hidden>
+      <div class="card"><header><h2>Assignments</h2><small>who handles what, and by when</small></header>
+        <div class="scroll"><table class="tbl">
+          <tr><th>Matter</th><th>Assigned to</th><th>Task</th><th>Due</th><th>Status</th></tr>
+          <tr><td>Yadav v. Housing Board</td><td><span class="av">VM</span>V. Malik</td><td>Rejoinder</td><td>10 Dec</td><td><span class="pill p-red">Overdue</span></td></tr>
+          <tr><td>Arora v. Skyline</td><td><span class="av">AJ</span>A. Jain</td><td>Written arguments</td><td>15 Dec</td><td><span class="pill p-amber">In progress</span></td></tr>
+          <tr><td>Saini partition</td><td><span class="av">MS</span>M. Saini</td><td>Vakalatnama, plaint draft</td><td>14 Dec</td><td><span class="pill p-blue">Assigned</span></td></tr>
+          <tr><td>Kumar v. State</td><td><span class="av">PK</span>P. Kaur</td><td>Case law compilation</td><td>11 Dec</td><td><span class="pill p-green">Done</span></td></tr>
+        </table></div>
+      </div>
+    </section>
+
+
+    <!-- GROWTH -->
+    <section data-v="growth" hidden>
+      <div class="grid">
+        <div class="card c3 kpi"><div class="l">Website visitors · 30 days</div><div class="v">1,240</div><div class="d"><span class="pill p-green">68% from Google search</span></div></div>
+        <div class="card c3 kpi"><div class="l">New enquiries</div><div class="v">23</div><div class="d" style="color:var(--muted)">form, call and WhatsApp</div></div>
+        <div class="card c3 kpi"><div class="l">Consultations booked</div><div class="v">11</div><div class="d"><span class="pill p-amber">4 awaiting a call back</span></div></div>
+        <div class="card c3 kpi"><div class="l">Legal notes published</div><div class="v">8</div><div class="d" style="color:var(--muted)">2 new this month</div></div>
+        <div class="card c7">
+          <header><h2>Where enquiries came from</h2><small>last 30 days</small></header>
+          <div style="padding:14px 16px;display:grid;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Google search → website</span><b>12</b></div><div style="height:8px;background:var(--rule-2);border-radius:4px;margin-top:5px"><div style="width:52%;height:100%;background:var(--navy,#14263A);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Google Maps listing (chamber address)</span><b>5</b></div><div style="height:8px;background:var(--rule-2);border-radius:4px;margin-top:5px"><div style="width:22%;height:100%;background:var(--navy,#14263A);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Legal notes and awareness videos</span><b>3</b></div><div style="height:8px;background:var(--rule-2);border-radius:4px;margin-top:5px"><div style="width:13%;height:100%;background:var(--navy,#14263A);border-radius:4px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>Referrals from existing clients</span><b>3</b></div><div style="height:8px;background:var(--rule-2);border-radius:4px;margin-top:5px"><div style="width:13%;height:100%;background:var(--navy,#14263A);border-radius:4px"></div></div></div>
+          </div>
+        </div>
+        <div class="card c5">
+          <header><h2>Most-read legal notes</h2><small>reads</small></header>
+          <div class="scroll"><table class="tbl">
+            <tr><th>Note</th><th>Reads</th></tr>
+            <tr><td>Cheque bounce: the 30-day notice rule</td><td>412</td></tr>
+            <tr><td>Anticipatory bail under BNSS</td><td>286</td></tr>
+            <tr><td>Builder delay: consumer complaint</td><td>198</td></tr>
+            <tr><td>Maintenance under BNSS s.144</td><td>151</td></tr>
+          </table></div>
+        </div>
+        <div class="card c12">
+          <header><h2>Enquiry follow-up</h2><small>every enquiry gets a call back within one working day</small></header>
+          <div class="scroll"><table class="tbl">
+            <tr><th>Enquiry</th><th>Source</th><th>Matter type</th><th>Assigned to</th><th>Status</th></tr>
+            <tr><td>R. Verma</td><td>Website form</td><td>Cheque bounce</td><td><span class="av">PK</span>P. Kaur</td><td><span class="pill p-amber">Call back today</span></td></tr>
+            <tr><td>S. Gupta</td><td>Google Maps</td><td>Property partition</td><td><span class="av">AJ</span>A. Jain</td><td><span class="pill p-blue">Consultation Mon 11:00</span></td></tr>
+            <tr><td>N. Yadav</td><td>Legal note</td><td>Builder delay</td><td><span class="av">VM</span>V. Malik</td><td><span class="pill p-green">Engaged</span></td></tr>
+          </table></div>
+        </div>
+      </div>
+      <p class="demo-note">Illustrative figures for the demo. Real numbers come from the live website and Google once the firm is online.</p>
+    </section>
+
+    <p class="demo-note">Demo with sample data only (no real clients or cases). Built by Comriq for Advik Law Offices.</p>
+  </main>
+</div>
+<script>
+(function(){var titles={today:'Good morning, Sharma ji',matter:'Matter',diary:'Hearing diary',clients:'Clients',team:'Team assignments',growth:'Enquiries & growth'};
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view;
+document.querySelectorAll('nav button').forEach(function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','page');
+document.querySelectorAll('section[data-v]').forEach(function(s){s.hidden=s.dataset.v!==v});document.getElementById('title').textContent=titles[v]})});
+document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){t.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});t.setAttribute('aria-selected','true')})});
+})();
+</script>
+</body>
+</html>
